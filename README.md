@@ -1,45 +1,40 @@
 # nexcore-os
 
-The core runtime and init system for NexCore OS. This crate provides the foundational infrastructure for booting the system, managing services, handling IPC events via cytokine-typed bus, and enforcing security boundaries using a Guardian-inspired monitor.
+Part of the [NexVigilant](https://nexvigilant.com) pharmacovigilance platform.
 
-## Intent
-To provide a secure, state-machine based operating system kernel. It abstracts hardware through the Platform Abstraction Layer (PAL) and uses the STOS (State Operating System) kernel to manage service lifecycles and transitions with high reliability and observability.
+## About NexVigilant
 
-## T1 Grounding (Lex Primitiva)
-Dominant Primitives:
-- **σ (Sequence)**: Manages the 4-phase boot sequence and the main event loop.
-- **ς (State)**: Represents the OS lifecycle state (Booting, Running, Halted) and service states.
-- **→ (Causality)**: Orchestrates the event-driven IPC bus and causal responses to security threats.
-- **∂ (Boundary)**: Enforces security clearances, app isolation, and firewall rules.
-- **Σ (Sum)**: Represents the full composition of all system subsystems (Audio, Network, Vault, etc.).
+NexVigilant makes pharmacovigilance accessible. We build open computation tools for drug safety signal detection, causality assessment, and regulatory intelligence — because patient safety knowledge should be available to everyone willing to learn.
 
-## Core Subsystems
-- **Boot**: Measured boot sequence with secure boot chain verification.
-- **Service Manager**: Lifecycle coordination using STOS state machines.
-- **Security Monitor**: Real-time threat tracking (PAMP/DAMP) and automated response.
-- **Vault**: Encrypted storage for system credentials and user secrets.
-- **IPC Bus**: Cytokine-typed event signaling for inter-service communication.
-- **Network/Audio**: Comprehensive management of system-level I/O.
+**Live tools:** [mcp.nexvigilant.com](https://mcp.nexvigilant.com) — 193 MCP tools for AI-powered pharmacovigilance, free to connect.
 
-## SOPs for Use
-### Booting the OS
-```rust
-use nexcore_os::kernel::NexCoreOs;
-use nexcore_pal_linux::LinuxPlatform;
+## Installation
 
-let platform = LinuxPlatform::virtual_platform(FormFactor::Desktop);
-let mut os = NexCoreOs::boot(platform)?;
+```toml
+[dependencies]
+nexcore-os = { git = "https://github.com/nexvigilant/nexcore-os" }
 ```
 
-### Reporting a Security Threat
-```rust
-os.report_threat(ThreatSeverity::High, "Malicious activity detected", Some(service_id));
-```
-
-### Managing Services
-```rust
-os.transition_service(service_id, ServiceState::Running)?;
-```
+> **Note:** This crate was developed as part of the [nexcore](https://github.com/nexvigilant) workspace. Some dependencies may reference workspace-level configuration. See individual `Cargo.toml` for details.
 
 ## License
-Proprietary. Copyright (c) 2026 NexVigilant LLC. All Rights Reserved.
+
+**Personal, non-commercial use only.** See [LICENSE](LICENSE) for full terms.
+
+Organizations of any kind must have explicit written permission for use.
+Contact [matthew@nexvigilant.com](mailto:matthew@nexvigilant.com) for licensing.
+
+## Contributing
+
+Contributions are welcome under the following terms:
+
+1. **Fork & PR.** Fork this repository, make your changes, and submit a pull request.
+2. **CLA.** By submitting a pull request, you agree that your contributions become the property of NexVigilant LLC under the same license terms.
+3. **Code quality.** All Rust code must pass `cargo clippy -- -D warnings` and `cargo fmt --check`.
+4. **Tests.** New functionality should include tests. Run `cargo test --lib` before submitting.
+
+For questions or discussion, open an issue or reach out at [matthew@nexvigilant.com](mailto:matthew@nexvigilant.com).
+
+---
+
+Built by [NexVigilant LLC](https://nexvigilant.com) — Pharmacovigilance for NexVigilants.
